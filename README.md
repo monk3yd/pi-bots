@@ -2,6 +2,21 @@
 
 Isolated Pi bots backed by per-profile `PI_CODING_AGENT_DIR` directories under `~/.pi/profiles/<name>/` (override with `PI_BOTS_DIR`).
 
+## Dependencies
+
+- **[Pi](https://pi.dev)** (`pi` CLI on `PATH`)
+- **Node.js `>= 22.19.0`** (native TypeScript execution via `--experimental-strip-types`)
+- **[Herdr](https://herdr.dev)** (`herdr` CLI on `PATH`, inside a Herdr session with `HERDR_ENV=1`) — **required** for opening and focusing interactive bot tabs (`/bot`, `bot_manage` with `action: "open"`). Headless delegation (`bot_run`), `/roundtable` / `bot_roundtable`, and the Discord daemon work without Herdr.
+- **Optional:**
+  - **[`pi-tick`](https://github.com/monk3yd/pi-tick)** — for running scheduled crons inside isolated bot profiles via `--agent-dir ~/.pi/profiles/<name>`.
+  - **`systemd --user`** (Linux) — if running `bin/pi-bots-discord.ts` as a background user service.
+
+## Installation
+
+```bash
+pi install git:github.com/monk3yd/pi-bots
+```
+
 ## Profile layout
 
 ```text
