@@ -1,0 +1,55 @@
+{
+  "name": "pi-bots",
+  "version": "0.1.0",
+  "description": "Isolated Pi bots backed by per-profile PI_CODING_AGENT_DIR directories, Herdr tabs, headless delegation, and round-tables.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/monk3yd/pi-bots.git"
+  },
+  "homepage": "https://github.com/monk3yd/pi-bots#readme",
+  "bugs": {
+    "url": "https://github.com/monk3yd/pi-bots/issues"
+  },
+  "files": [
+    "bin/",
+    "extensions/",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "type": "module",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "keywords": [
+    "pi-package",
+    "pi-coding-agent",
+    "bots",
+    "profiles",
+    "herdr"
+  ],
+  "pi": {
+    "extensions": [
+      "./extensions/bots/index.ts"
+    ]
+  },
+  "scripts": {
+    "test": "node --experimental-strip-types --test test/*.test.ts",
+    "check": "tsc --noEmit && node --experimental-strip-types --check bin/pi-bots-discord.ts extensions/bots/index.ts extensions/bots/herdr.ts extensions/bots/profiles.ts extensions/bots/runner.ts extensions/bots/roundtable.ts extensions/bots/discord-config.ts extensions/bots/artifacts.ts extensions/bots/discord.ts"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-ai": "*",
+    "@earendil-works/pi-coding-agent": "*",
+    "@earendil-works/pi-tui": "*",
+    "typebox": "*"
+  },
+  "devDependencies": {
+    "@earendil-works/pi-ai": "^1.9.0",
+    "@earendil-works/pi-coding-agent": "^1.9.0",
+    "@earendil-works/pi-tui": "^1.9.0",
+    "@types/node": "^22.19.0",
+    "typebox": "^1.0.0",
+    "typescript": "^5.9.0"
+  }
+}
