@@ -63,3 +63,10 @@ Or via systemd user service:
 systemctl --user enable --now pi-bots-discord.service
 journalctl --user -u pi-bots-discord.service -f
 ```
+
+## Acknowledgements
+
+`pi-bots` was designed from scratch around native `PI_CODING_AGENT_DIR` isolation, taking architectural inspiration from two Pi community extensions:
+
+- [`@nothumanwork/pi-bot`](https://github.com/thehumanworks/pi-extensions) — per-bot directory model, `/bot` TUI picker and management commands (`bot_manage`), and headless `bot_run` delegation (`pi --mode json` with session continuity).
+- [`Pi-Personas`](https://github.com/tranhoangnguyen03/Pi-Personas) — multi-bot `/roundtable` structured discussions and cross-examination workflow.
